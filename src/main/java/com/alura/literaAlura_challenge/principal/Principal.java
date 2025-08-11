@@ -74,10 +74,12 @@ public class Principal {
         System.out.println("Ingrese el idioma");
         String idioma = teclado.nextLine();
         List<Libro> listadoPorIdiomaSeleccionado = servicio.listarLibrosPorIdioma(idioma);
+        System.out.println("\nHay "+ listadoPorIdiomaSeleccionado.size() +" títulos en "+ idioma+"\n");
         listadoPorIdiomaSeleccionado.forEach(System.out::println);
         HashMap<String,List<String>> listado = servicio.tablaIdiomaLibro();
         System.out.println("\nAdemás aquí está la lista de los libros por idioma");
-        listado.forEach((idio, tit) -> System.out.println("Idioma: "+idio + " Titulos: "+tit));
+        listado.forEach((idio, tit) -> System.out.println("Idioma: "+idio+ " [" + tit.size() +
+                "] Titulos: "+tit));
 
     }
 
